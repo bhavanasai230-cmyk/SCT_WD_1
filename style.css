@@ -1,0 +1,526 @@
+/* ================= GLOBAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* ================= NAVBAR ================= */
+
+#navbar{
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    padding:20px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    z-index:1000;
+
+    transition:0.4s ease;
+}
+
+/* Logo */
+
+.logo{
+    font-size:30px;
+
+    font-weight:700;
+
+    color:white;
+}
+
+/* Nav Links */
+
+.nav-links{
+    display:flex;
+
+    gap:30px;
+
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:500;
+
+    transition:0.4s ease;
+
+    position:relative;
+}
+
+/* Underline Animation */
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-5px;
+
+    width:0%;
+
+    height:2px;
+
+    background:white;
+
+    transition:0.4s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* Different Hover Colors */
+
+/* Home */
+
+.nav-links li:nth-child(1) a:hover{
+    color:#38bdf8;
+}
+
+/* About */
+
+.nav-links li:nth-child(2) a:hover{
+    color:#c084fc;
+}
+
+/* Services */
+
+.nav-links li:nth-child(3) a:hover{
+    color:#34d399;
+}
+
+/* Projects */
+
+.nav-links li:nth-child(4) a:hover{
+    color:#fbbf24;
+}
+
+/* Contact */
+
+.nav-links li:nth-child(5) a:hover{
+    color:#f87171;
+}
+
+/* Mobile Menu */
+
+.menu-btn{
+    display:none;
+
+    font-size:30px;
+
+    cursor:pointer;
+}
+
+/* ================= NAVBAR COLORS ================= */
+
+/* Home */
+
+.home-color{
+
+    background:rgba(15,23,42,0.95);
+
+    box-shadow:0 5px 20px rgba(56,189,248,0.5);
+}
+
+/* About */
+
+.about-color{
+
+    background:rgba(88,28,135,0.95);
+
+    box-shadow:0 5px 20px rgba(168,85,247,0.5);
+}
+
+/* Services */
+
+.services-color{
+
+    background:rgba(5,150,105,0.95);
+
+    box-shadow:0 5px 20px rgba(16,185,129,0.5);
+}
+
+/* Projects */
+
+.projects-color{
+
+    background:rgba(180,83,9,0.95);
+
+    box-shadow:0 5px 20px rgba(245,158,11,0.5);
+}
+
+/* Contact */
+
+.contact-color{
+
+    background:rgba(185,28,28,0.95);
+
+    box-shadow:0 5px 20px rgba(239,68,68,0.5);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    background:
+    linear-gradient(rgba(15,23,42,0.7),
+    rgba(15,23,42,0.7)),
+
+    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop")
+    center/cover;
+}
+
+.hero-content{
+
+    max-width:800px;
+}
+
+.hero h1{
+
+    font-size:70px;
+
+    margin-bottom:20px;
+}
+
+.hero p{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#d1d5db;
+
+    margin-bottom:40px;
+}
+
+/* Hero Button */
+
+.hero-btn{
+
+    display:inline-block;
+
+    padding:15px 35px;
+
+    background:#38bdf8;
+
+    color:black;
+
+    text-decoration:none;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.hero-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 10px 25px rgba(56,189,248,0.5);
+}
+
+/* ================= SECTIONS ================= */
+
+.section{
+
+    padding:100px 8%;
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+}
+
+.section-title h2{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+}
+
+.section-title p{
+
+    color:#d1d5db;
+}
+
+/* Different Section Backgrounds */
+
+.about-section{
+    background:#1e1b4b;
+}
+
+.services-section{
+    background:#022c22;
+}
+
+.projects-section{
+    background:#451a03;
+}
+
+.contact-section{
+    background:#450a0a;
+}
+
+/* ================= ABOUT ================= */
+
+.about-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.about-card{
+
+    background:rgba(255,255,255,0.08);
+
+    padding:40px 30px;
+
+    border-radius:20px;
+
+    backdrop-filter:blur(10px);
+
+    transition:0.4s;
+}
+
+.about-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#312e81;
+}
+
+.about-card h3{
+
+    margin-bottom:20px;
+
+    color:#c084fc;
+}
+
+/* ================= SERVICES ================= */
+
+.service-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.service-card{
+
+    background:rgba(255,255,255,0.08);
+
+    padding:40px 30px;
+
+    border-radius:20px;
+
+    transition:0.4s;
+}
+
+.service-card:hover{
+
+    transform:scale(1.05);
+
+    background:#34d399;
+
+    color:black;
+}
+
+/* ================= PROJECTS ================= */
+
+.project-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:30px;
+}
+
+.project-card{
+
+    height:250px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:25px;
+
+    font-weight:600;
+
+    transition:0.4s;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)),
+
+    url("https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1600&auto=format&fit=crop")
+    center/cover;
+}
+
+.project-card:hover{
+
+    transform:translateY(-10px);
+}
+
+/* ================= CONTACT ================= */
+
+.contact-form{
+
+    max-width:700px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:10px;
+
+    outline:none;
+
+    font-size:16px;
+}
+
+.contact-form button{
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#f87171;
+
+    font-size:18px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.4s;
+}
+
+.contact-form button:hover{
+
+    transform:scale(1.03);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    text-align:center;
+
+    padding:25px;
+
+    background:#020617;
+
+    color:#9ca3af;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+
+        position:absolute;
+
+        top:80px;
+
+        right:-100%;
+
+        background:#111827;
+
+        width:220px;
+
+        flex-direction:column;
+
+        padding:30px;
+
+        border-radius:10px;
+
+        transition:0.4s;
+    }
+
+    .nav-links.active{
+
+        right:20px;
+    }
+}
